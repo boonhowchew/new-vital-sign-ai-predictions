@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: Clinical Vigilance in the Age of Predictive Analytics</title>
+    <meta name="description" content="A one-page guide for doctors seeing patients who arrive with AI predictions from smartwatches, apps, chatbots or risk reports.">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!--
+    Colour palette: Brilliant Blues: #004AAD, #0065D2, #2C8CFF, #64A9FF, #9CCBFF
+    Version 2.0 (December 2026): same layout and flow as version 1; figures corrected to the cited sources,
+    an alert section added, and the four competencies given practical wording.
+    -->
+    <style>
+        *{box-sizing:border-box}
+        body{margin:0;font-family:'Inter',-apple-system,"Segoe UI",sans-serif;background:#f9fafb;color:#1f2937;line-height:1.6}
+        .container{max-width:1200px;margin:0 auto;padding:16px}
+        @media(min-width:768px){.container{padding:32px}}
+        header{text-align:center;margin-bottom:48px}
+        @media(min-width:768px){header{margin-bottom:80px}}
+        h1{font-size:2.25rem;font-weight:900;color:#004AAD;margin:0 0 16px;line-height:1.1}
+        @media(min-width:768px){h1{font-size:3.75rem}}
+        .subtitle{font-size:1.125rem;color:#0065D2;max-width:48rem;margin:0 auto}
+        @media(min-width:768px){.subtitle{font-size:1.25rem}}
+        .audience{font-size:.95rem;color:#4b5563;max-width:48rem;margin:12px auto 0}
+        main>*+*{margin-top:64px}
+        @media(min-width:768px){main>*+*{margin-top:96px}}
+        .card{background:#fff;border-radius:1rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);padding:24px}
+        @media(min-width:768px){.card{padding:40px}}
+        .two{display:grid;grid-template-columns:1fr;gap:32px;align-items:center}
+        .c-left{order:2}.t-right{order:1}
+        @media(min-width:768px){.two{grid-template-columns:1fr 1fr}.c-left{order:1}.t-right{order:2}}
+        .text{text-align:center}@media(min-width:768px){.text{text-align:left}}
+        h2{font-size:1.875rem;font-weight:700;color:#004AAD;margin:0 0 16px;line-height:1.2}
+        p{margin:0 0 16px;color:#4b5563}
+        .source{font-size:.875rem;color:#6b7280;margin:0}
+        .chart-container{position:relative;margin-left:auto;margin-right:auto;width:100%;max-width:28rem;height:16rem}
+        @media(min-width:768px){.chart-container{height:20rem}}
+        .chart-container.small{max-width:20rem}
+        .point{background:#e8f2ff;border-left:4px solid #2C8CFF;border-radius:8px;padding:10px 14px;margin:0 0 16px;color:#004AAD;text-align:left;font-size:.95rem}
+        #toolkit{text-align:center}
+        #toolkit h2{font-size:1.875rem;margin-bottom:16px}@media(min-width:768px){#toolkit h2{font-size:2.25rem}}
+        .before{max-width:52rem;margin:0 auto 48px;color:#4b5563}
+        .before b{color:#004AAD}
+        .flow{display:grid;grid-template-columns:1fr;row-gap:64px;position:relative}
+        @media(min-width:768px){.flow{grid-template-columns:repeat(4,1fr);column-gap:32px;row-gap:0}}
+        .flow-node{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 16px}
+        .flow-node::after{content:'▼';position:absolute;bottom:-28px;left:50%;transform:translateX(-50%);font-size:24px;color:#9CCBFF}
+        .flow-node:last-child::after{content:''}
+        @media(min-width:768px){.flow-node::after{content:'►';bottom:50%;left:auto;right:-28px;transform:translateY(50%)}}
+        .icon{color:#fff;width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.25rem;margin-bottom:16px;box-shadow:0 4px 6px -1px rgba(0,0,0,.1)}
+        .flow-node h3{font-size:1.25rem;font-weight:700;color:#0065D2;margin:0 0 8px}
+        .flow-node p{font-size:.875rem;margin:0 0 10px}
+        .say{font-size:.85rem;font-style:italic;color:#004AAD;background:#e8f2ff;border-radius:8px;padding:8px 10px;margin:0}
+        .redflag{max-width:52rem;margin:48px auto 0;font-size:.95rem;color:#7f1d1d;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:12px 16px}
+        footer{text-align:center;border-top:4px solid #004AAD;padding-top:32px}
+        footer h2{font-size:1.5rem}@media(min-width:768px){footer h2{font-size:1.875rem}}
+        .closing{font-size:1.125rem;color:#0065D2;max-width:56rem;margin:0 auto 32px}
+        .refs{font-size:.8rem;color:#6b7280;max-width:56rem;margin:0 auto;text-align:left}
+        .refs a{color:#0065D2}
+        .author{font-size:.85rem;color:#6b7280;margin-top:16px}
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>The New Vital Sign</h1>
+            <p class="subtitle">A Clinician's Guide to Vigilance in the Age of Predictive Analytics</p>
+            <p class="audience">For doctors whose patients arrive with a prediction from a smartwatch, app, chatbot or risk report.</p>
+        </header>
+
+        <main>
+
+            <section id="challenge" class="card">
+                <div class="two">
+                    <div class="text">
+                        <h2>The Prediction is Not the Diagnosis</h2>
+                        <p>An algorithm's output is a statistical probability for people who resemble the data it learned from. It is not a clinical truth about the person in front of you, and it can carry the biases of that data.</p>
+                        <p>A widely used US algorithm chose patients for extra care by predicting future health care <em>costs</em>. Because less had been spent on Black patients with the same illnesses, they looked healthier than they were. Removing the bias would have more than doubled the share of Black patients selected for additional help.</p>
+                        <div class="point">Ask of any tool: what exactly does it predict, and was it tested on people like this patient?</div>
+                        <p class="source">Source: Obermeyer et al., 2019, <i>Science</i>.</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="biasChart" role="img" aria-label="Share of Black patients selected for additional help: 17.7% with the original algorithm, 46.5% if the bias were removed"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="alerts" class="card">
+                <div class="two">
+                    <div class="chart-container small c-left">
+                        <canvas id="alertChart" role="img" aria-label="Of notified smartwatch users who returned an ECG patch, 34% had atrial fibrillation on the patch and 66% did not"></canvas>
+                    </div>
+                    <div class="text t-right">
+                        <h2>An Alert is a Prompt to Check</h2>
+                        <p>In the Apple Heart Study of 419,297 smartwatch users, 0.52% received an irregular pulse notification. Of those who later returned an ECG patch, about one in three had atrial fibrillation on the patch.</p>
+                        <p>How common a condition is among the people using a tool changes everything. The rarer it is, the more alerts are false alarms, even from an accurate tool. A reassuring result can also be wrong.</p>
+                        <div class="point">Treat the alert as a reason to take a history, examine and confirm, not as the diagnosis.</div>
+                        <p class="source">Source: Perez et al., 2019, <i>N Engl J Med</i>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="human-cost" class="card">
+                <div class="two">
+                    <div class="text">
+                        <h2>The Human Cost: Creating the "Pre-Patient"</h2>
+                        <p>Sharing a prediction can turn a healthy person into a "pre-patient", living with the idea of an illness that may never come, and sometimes into unnecessary tests.</p>
+                        <p>The evidence is reassuring on average. In a systematic review of predictive genetic testing, distress did not rise after results and fell over time. How the person felt <em>before</em> testing predicted later distress far more often than the result itself.</p>
+                        <div class="point">Ask how the patient is feeling and what worries them, and target support to those already anxious.</div>
+                        <p class="source">Source: Broadstock et al., 2000, <i>Eur J Hum Genet</i>.</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="distressChart" role="img" aria-label="Pre-test emotional state predicted later distress in 14 of 27 analyses; the test result itself in 2 of 14 analyses"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="toolkit">
+                <h2>The Clinician's Toolkit: Essential Competencies</h2>
+                <p class="before">Before you respond, <b>ask</b> to see exactly what the tool said, which tool it was and what worries the patient, and <b>check</b> whether it is a registered medical device, who it was built for, and what your own history and examination show.</p>
+                <div class="flow">
+                    <div class="flow-node">
+                        <div class="icon" style="background:#64A9FF">🗣️</div>
+                        <h3>Probabilistic Literacy</h3>
+                        <p>Translate abstract risk into natural frequencies ("out of 100 people like you…"). Explain what the number does and does not mean, and check understanding.</p>
+                        <p class="say">"It's like a weather forecast: a risk is not a destiny."</p>
+                    </div>
+                    <div class="flow-node">
+                        <div class="icon" style="background:#2C8CFF">🤝</div>
+                        <h3>Champion Context</h3>
+                        <p>Place the number in the patient's own life, history and values. Your clinical assessment and confirmatory tests decide what is happening. Make it a shared decision.</p>
+                        <p class="say">"The tool raises a flag. My job is to check whether the flag is right for you."</p>
+                    </div>
+                    <div class="flow-node">
+                        <div class="icon" style="background:#0065D2">🏃</div>
+                        <h3>Reframe as Action</h3>
+                        <p>Pivot from "what if" to "what now". Arrange confirmation where needed, agree one or two concrete steps, document the tool and your assessment, and safety-net.</p>
+                        <p class="say">"Here's what we'll do next, and when to come back sooner."</p>
+                    </div>
+                    <div class="flow-node">
+                        <div class="icon" style="background:#004AAD">🚫</div>
+                        <h3>Uphold Autonomy</h3>
+                        <p>Explicitly offer the "right not to know". Ask how much the patient wants to hear today, and respect that for some the psychological cost outweighs any benefit.</p>
+                        <p class="say">"How much would you like to know about this today?"</p>
+                    </div>
+                </div>
+                <p class="redflag"><b>Never let a reassuring prediction override red flags.</b> Chest pain, new neurological symptoms, breathlessness, bleeding or a new lump need assessment on their own merits, whatever an app has said.</p>
+            </section>
+
+            <footer>
+                <h2>From Data to Humanity</h2>
+                <p class="closing">Our ultimate purpose is not just to predict disease, but to help people navigate uncertainty and live a meaningful life for as long as they can, focusing on what matters most to them. In the age of the algorithm, our clinical humanity has never been more vital. 🌿</p>
+                <ol class="refs">
+                    <li>Obermeyer Z, Powers B, Vogeli C, Mullainathan S. Dissecting racial bias in an algorithm used to manage the health of populations. <i>Science</i> 2019;366:447–453. <a href="https://doi.org/10.1126/science.aax2342" target="_blank" rel="noopener">doi:10.1126/science.aax2342</a></li>
+                    <li>Perez MV, Mahaffey KW, Hedlin H, et al. Large-scale assessment of a smartwatch to identify atrial fibrillation. <i>N Engl J Med</i> 2019;381:1909–1917. <a href="https://doi.org/10.1056/NEJMoa1901183" target="_blank" rel="noopener">doi:10.1056/NEJMoa1901183</a></li>
+                    <li>Broadstock M, Michie S, Marteau T. Psychological consequences of predictive genetic testing: a systematic review. <i>Eur J Hum Genet</i> 2000;8:731–738. <a href="https://doi.org/10.1038/sj.ejhg.5200532" target="_blank" rel="noopener">doi:10.1038/sj.ejhg.5200532</a></li>
+                </ol>
+                <p class="author">Prof. Dr. Boon-How Chew · Department of Family Medicine, Universiti Putra Malaysia · Version 2.0, December 2026</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        const brilliantBlues = { dark: '#004AAD', primary: '#0065D2', medium: '#2C8CFF', light: '#64A9FF', lightest: '#9CCBFF' };
+
+        const wrapLabel = (label) => {
+            const maxLength = 16;
+            if (label.length <= maxLength) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + ' ' + word).trim().length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const axisStyle = { ticks: { color: '#374151' }, grid: { color: '#e5e7eb' } };
+        const titleOf = (items) => {
+            const label = items[0].chart.data.labels[items[0].dataIndex];
+            return Array.isArray(label) ? label.join(' ') : label;
+        };
+
+        function makeCharts() {
+            if (typeof Chart === 'undefined') return;
+
+            new Chart(document.getElementById('biasChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['With the original algorithm', 'If the bias were removed'].map(wrapLabel),
+                    datasets: [{ data: [17.7, 46.5], backgroundColor: [brilliantBlues.light, brilliantBlues.primary], borderColor: [brilliantBlues.medium, brilliantBlues.dark], borderWidth: 2 }]
+                },
+                options: {
+                    maintainAspectRatio: false, responsive: true,
+                    plugins: { legend: { display: false },
+                        tooltip: { callbacks: { title: titleOf, label: (i) => ' ' + i.raw + '%' } },
+                        title: { display: true, text: 'Black patients selected for extra help (%)', color: '#374151' } },
+                    scales: { x: axisStyle, y: { ...axisStyle, beginAtZero: true, suggestedMax: 60 } }
+                }
+            });
+
+            new Chart(document.getElementById('alertChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Atrial fibrillation on patch', 'No atrial fibrillation on patch'],
+                    datasets: [{ data: [34, 66], backgroundColor: [brilliantBlues.primary, brilliantBlues.lightest], borderColor: ['#ffffff', '#ffffff'], borderWidth: 4, hoverOffset: 4 }]
+                },
+                options: {
+                    maintainAspectRatio: false, responsive: true,
+                    plugins: { tooltip: { callbacks: { label: (i) => ' ' + i.raw + '%' } },
+                        legend: { position: 'bottom', labels: { color: '#374151', padding: 16 } },
+                        title: { display: true, text: 'Notified users who returned an ECG patch', color: '#374151' } }
+                }
+            });
+
+            new Chart(document.getElementById('distressChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['How the person felt before testing', 'The test result itself'].map(wrapLabel),
+                    datasets: [{ data: [52, 14], backgroundColor: [brilliantBlues.primary, brilliantBlues.lightest], borderColor: [brilliantBlues.dark, brilliantBlues.medium], borderWidth: 2 }]
+                },
+                options: {
+                    maintainAspectRatio: false, responsive: true,
+                    plugins: { legend: { display: false },
+                        tooltip: { callbacks: { title: titleOf, label: (i) => i.dataIndex === 0 ? ' 14 of 27 analyses (52%)' : ' 2 of 14 analyses (14%)' } },
+                        title: { display: true, text: 'Analyses in which it predicted later distress (%)', color: '#374151' } },
+                    scales: { x: axisStyle, y: { ...axisStyle, beginAtZero: true, suggestedMax: 60 } }
+                }
+            });
+        }
+
+        if (document.readyState === 'complete') makeCharts(); else window.addEventListener('load', makeCharts);
+    </script>
+
+</body>
+</html>
